@@ -58,19 +58,19 @@ PLANS = {
             "m1": {
                 "title": "✨ یک ماهه",
                 "items": [
-                    {"id": "s_m1_10", "label": "یکماه تک کاربر ۱۰ گیگ", "toman": 190},
-                    {"id": "s_m1_20", "label": "یکماه تک کاربر ۲۰ گیگ", "toman": 260},
-                    {"id": "s_m1_40", "label": "یکماه تک کاربر ۴۰ گیگ", "toman": 420, "recommended": True},
-                    {"id": "s_m1_60", "label": "یکماه تک کاربر ۶۰ گیگ", "toman": 550},
-                    {"id": "s_m1_100", "label": "یکماه تک کاربر ۱۰۰ گیگ", "toman": 690},
+                    {"id": "s_m1_10", "label": "یکماه تک کاربر ۱۰ گیگ", "toman": 240},
+                    {"id": "s_m1_20", "label": "یکماه تک کاربر ۲۰ گیگ", "toman": 360},
+                    {"id": "s_m1_40", "label": "یکماه تک کاربر ۴۰ گیگ", "toman": 510, "recommended": True},
+                    {"id": "s_m1_60", "label": "یکماه تک کاربر ۶۰ گیگ", "toman": 640},
+                    {"id": "s_m1_100", "label": "یکماه تک کاربر ۱۰۰ گیگ", "toman": 790},
                 ],
             },
             "m3": {
                 "title": "✨ سه ماهه",
                 "items": [
-                    {"id": "s_m3_100", "label": "سه ماه تک کاربر ۱۰۰ گیگ", "toman": 1190, "recommended": True},
-                    {"id": "s_m3_150", "label": "سه ماه تک کاربر ۱۵۰ گیگ", "toman": 1390},
-                    {"id": "s_m3_180", "label": "سه ماه تک کاربر ۱۸۰ گیگ", "toman": 1590},
+                    {"id": "s_m3_100", "label": "سه ماه تک کاربر ۱۰۰ گیگ", "toman": 1340},
+                    {"id": "s_m3_150", "label": "سه ماه تک کاربر ۱۵۰ گیگ", "toman": 1590, "recommended": True},
+                    {"id": "s_m3_180", "label": "سه ماه تک کاربر ۱۸۰ گیگ", "toman": 1790},
                 ],
             },
         },
@@ -81,23 +81,27 @@ PLANS = {
             "m1": {
                 "title": "✨ یک ماهه",
                 "items": [
-                    {"id": "d_m1_40", "label": "یکماه دو کاربر ۴۰ گیگ", "toman": 590},
-                    {"id": "d_m1_60", "label": "یکماه دو کاربر ۶۰ گیگ", "toman": 720},
-                    {"id": "d_m1_80", "label": "یکماه دو کاربر ۸۰ گیگ", "toman": 800, "recommended": True},
-                    {"id": "d_m1_100", "label": "یکماه دو کاربر ۱۰۰ گیگ", "toman": 890},
+                    {"id": "d_m1_40", "label": "یکماه دو کاربر ۴۰ گیگ", "toman": 690},
+                    {"id": "d_m1_60", "label": "یکماه دو کاربر ۶۰ گیگ", "toman": 840},
+                    {"id": "d_m1_80", "label": "یکماه دو کاربر ۸۰ گیگ", "toman": 960, "recommended": True},
+                    {"id": "d_m1_120", "label": "یکماه دو کاربر ۱۲۰ گیگ", "toman": 1140},
                 ],
             },
             "m3": {
                 "title": "✨ سه ماهه",
                 "items": [
-                    {"id": "d_m3_100", "label": "سه ماه دو کاربر ۱۰۰ گیگ", "toman": 1490},
-                    {"id": "d_m3_200", "label": "سه ماه دو کاربر ۲۰۰ گیگ", "toman": 1990},
-                    {"id": "d_m3_360", "label": "سه ماه دو کاربر ۳۶۰ گیگ", "toman": 2390, "recommended": True},
+                    {"id": "d_m3_100", "label": "سه ماه دو کاربر ۱۰۰ گیگ", "toman": 1740},
+                    {"id": "d_m3_200", "label": "سه ماه دو کاربر ۲۰۰ گیگ", "toman": 2340},
+                    {"id": "d_m3_360", "label": "سه ماه دو کاربر ۳۶۰ گیگ", "toman": 2840, "recommended": True},
                 ],
             },
         },
     },
 }
+
+# هر بار که قیمت‌های بالا را داخل کد عوض کردید، این مقدار را هم تغییر دهید تا
+# قیمت‌های قدیمیِ ذخیره‌شده با /setprice در دیتابیس پاک شوند و قیمت جدید اعمال شود.
+TARIFF_VERSION = "2026-11-26"
 
 CHANNEL_USERNAME = "HobabServices"
 
@@ -228,13 +232,9 @@ def init_db():
             ADD COLUMN IF NOT EXISTS receipt_file_id TEXT,
             ADD COLUMN IF NOT EXISTS receipt_is_photo BOOLEAN,
             ADD COLUMN IF NOT EXISTS expiry_reminded BOOLEAN NOT NULL DEFAULT FALSE,
-            ADD COLUMN IF NOT EXISTS admin_reminded BOOLEAN NOT NULL DEFAULT FALSE,
-            ADD COLUMN IF NOT EXISTS discount_code TEXT,
-            ADD COLUMN IF NOT EXISTS discount_percent INTEGER,
-            ADD COLUMN IF NOT EXISTS original_toman INTEGER
+            ADD COLUMN IF NOT EXISTS admin_reminded BOOLEAN NOT NULL DEFAULT FALSE
         """
     )
-    _db_execute("ALTER TABLE user_state ADD COLUMN IF NOT EXISTS discount_code TEXT")
     backfill_orders()
     apply_saved_settings()
 
@@ -246,13 +246,6 @@ REMINDER_DAYS_BEFORE = 3               # چند روز قبل از پایان س
 PENDING_REMIND_MINUTES = 30            # بعد از چند دقیقه رسید بی‌جواب به ادمین یادآوری شود
 BACKGROUND_INTERVAL = 3600             # فاصله‌ی اجرای کارهای پس‌زمینه (ثانیه)
 
-# ---------- کد تخفیف ----------
-# کلید هر کد با حروف کوچک و بدون فاصله/خط‌تیره/آندرلاین است (ورودی کاربر با normalize_discount_code هم‌شکل می‌شود).
-# percent: درصد تخفیف بر اساس مدت پلن (m1 = یک‌ماهه، m3 = سه‌ماهه)
-DISCOUNT_CODES = {
-    "blackfriday": {"title": "Black Friday", "percent": {"m1": 15, "m3": 25}},
-}
-
 # ---------- دلایل آماده‌ی رد رسید ----------
 # (متن دکمه برای ادمین, پیامی که برای کاربر فرستاده می‌شود)
 REJECT_REASONS = [
@@ -262,28 +255,6 @@ REJECT_REASONS = [
     ("♻️ رسید تکراری", "این رسید قبلاً استفاده شده است."),
     ("💳 کارت مقصد اشتباه", "کارت مقصد در رسید با شماره کارتی که ربات اعلام کرده مطابقت ندارد."),
 ]
-
-def normalize_discount_code(text: str) -> str:
-    return re.sub(r"[\s_\-]+", "", (text or "").strip().lower())
-
-def discount_percent_for(code_key, plan_id: str) -> int:
-    """درصد تخفیف این کد روی این پلن؛ ۰ یعنی کد نامعتبر است یا شامل این پلن نمی‌شود."""
-    code = DISCOUNT_CODES.get(code_key or "")
-    if not code:
-        return 0
-    _, sub_key, _ = find_plan(plan_id)
-    return code["percent"].get(sub_key, 0)
-
-def apply_discount(toman: int, percent: int) -> int:
-    """قیمت بعد از تخفیف؛ اعشار به‌صورت گردشده (۰٫۵ به بالا) به عدد صحیح تبدیل می‌شود."""
-    return (toman * (100 - percent) + 50) // 100
-
-def checkout_price(plan: dict, code_key):
-    """(مبلغ نهایی, درصد تخفیف)؛ بدون کد معتبر درصد صفر است و مبلغ همان قیمت پلن."""
-    percent = discount_percent_for(code_key, plan["id"])
-    if percent:
-        return apply_discount(plan["toman"], percent), percent
-    return plan["toman"], 0
 
 def now_dt() -> datetime:
     """زمان فعلی به وقت تهران (بدون tzinfo)؛ مستقل از ساعت سرور."""
@@ -355,6 +326,15 @@ def apply_saved_settings():
     """قیمت‌ها، شماره کارت و نام صاحب کارت ذخیره‌شده در دیتابیس را روی تنظیمات برنامه اعمال می‌کند."""
     global CARD_NUMBER, CARD_HOLDER
     rows = _db_execute("SELECT key, value FROM settings", (), "all") or []
+    # با تغییر تعرفه در کد، قیمت‌های ذخیره‌شده‌ی قبلی فقط یک بار پاک می‌شوند
+    if dict(rows).get("tariff_version") != TARIFF_VERSION:
+        _db_execute("DELETE FROM settings WHERE key LIKE %s", ("price_%",))
+        _db_execute(
+            "INSERT INTO settings (key, value) VALUES ('tariff_version', %s) "
+            "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
+            (TARIFF_VERSION,),
+        )
+        rows = [(key, value) for key, value in rows if not key.startswith("price_")]
     for key, value in rows:
         if key == "card_number":
             CARD_NUMBER = value
@@ -380,17 +360,14 @@ async def set_setting(key: str, value: str):
 async def create_order(
     user_id: int, plan_label: str, price: str, amount_toman: int, duration_days: int,
     renewal_username, receipt_file_id, receipt_is_photo: bool,
-    discount_code=None, discount_percent=None, original_toman=None,
 ) -> int:
     row = await asyncio.to_thread(
         _db_execute,
         "INSERT INTO orders (user_id, plan_label, price, status, created_at, created_ts, amount_toman, "
-        "duration_days, renewal_username, receipt_file_id, receipt_is_photo, "
-        "discount_code, discount_percent, original_toman) "
-        "VALUES (%s, %s, %s, 'pending', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+        "duration_days, renewal_username, receipt_file_id, receipt_is_photo) "
+        "VALUES (%s, %s, %s, 'pending', %s, %s, %s, %s, %s, %s, %s) RETURNING id",
         (user_id, plan_label, price, _now(), now_dt(), amount_toman, duration_days,
-         renewal_username, receipt_file_id, receipt_is_photo,
-         discount_code, discount_percent, original_toman),
+         renewal_username, receipt_file_id, receipt_is_photo),
         "one",
     )
     return row[0]
@@ -463,9 +440,9 @@ async def save_pending_plan(user_id: int, plan_id: str):
     try:
         await asyncio.to_thread(
             _db_execute,
-            "INSERT INTO user_state (user_id, pending_plan_id, discount_code, updated_at) VALUES (%s, %s, NULL, %s) "
+            "INSERT INTO user_state (user_id, pending_plan_id, updated_at) VALUES (%s, %s, %s) "
             "ON CONFLICT (user_id) DO UPDATE SET pending_plan_id = EXCLUDED.pending_plan_id, "
-            "discount_code = NULL, updated_at = EXCLUDED.updated_at",
+            "updated_at = EXCLUDED.updated_at",
             (user_id, plan_id, _now()),
         )
     except Exception:
@@ -483,41 +460,29 @@ async def save_renewal_username(user_id: int, username: str):
     except Exception:
         logger.exception("save_renewal_username failed for user %s", user_id)
 
-async def save_discount_code(user_id: int, code_key):
-    try:
-        await asyncio.to_thread(
-            _db_execute,
-            "INSERT INTO user_state (user_id, discount_code, updated_at) VALUES (%s, %s, %s) "
-            "ON CONFLICT (user_id) DO UPDATE SET discount_code = EXCLUDED.discount_code, "
-            "updated_at = EXCLUDED.updated_at",
-            (user_id, code_key, _now()),
-        )
-    except Exception:
-        logger.exception("save_discount_code failed for user %s", user_id)
-
 async def clear_pending_plan(user_id: int):
     try:
         await asyncio.to_thread(
             _db_execute,
-            "UPDATE user_state SET pending_plan_id = NULL, discount_code = NULL, updated_at = %s WHERE user_id = %s",
+            "UPDATE user_state SET pending_plan_id = NULL, updated_at = %s WHERE user_id = %s",
             (_now(), user_id),
         )
     except Exception:
         logger.exception("clear_pending_plan failed for user %s", user_id)
 
 async def get_user_state(user_id: int):
-    """(pending_plan_id, renewal_username, discount_code) را برمی‌گرداند."""
+    """(pending_plan_id, renewal_username) را برمی‌گرداند."""
     try:
         row = await asyncio.to_thread(
             _db_execute,
-            "SELECT pending_plan_id, renewal_username, discount_code FROM user_state WHERE user_id = %s",
+            "SELECT pending_plan_id, renewal_username FROM user_state WHERE user_id = %s",
             (user_id,),
             "one",
         )
-        return (row[0], row[1], row[2]) if row else (None, None, None)
+        return (row[0], row[1]) if row else (None, None)
     except Exception:
         logger.exception("get_user_state failed for user %s", user_id)
-        return (None, None, None)
+        return (None, None)
 
 async def delete_user_state(user_id: int):
     try:
@@ -636,22 +601,19 @@ def subcat_keyboard(cat_key: str, sub_key: str):
     buttons.append([InlineKeyboardButton("🔙 بازگشت", callback_data=f"cat_{cat_key}")])
     return InlineKeyboardMarkup(buttons)
 
-# ---------- پرداخت و کد تخفیف ----------
+# ---------- پرداخت ----------
 async def resolve_checkout_state(user_id: int, context: ContextTypes.DEFAULT_TYPE):
-    """(پلن انتخابی, نام کاربری تمدید, کلید کد تخفیف) را برمی‌گرداند؛
+    """(پلن انتخابی, نام کاربری تمدید) را برمی‌گرداند؛
     اگر حافظه‌ی RAM بعد از ری‌استارت خالی بود از دیتابیس می‌خواند."""
     plan = context.user_data.get("pending_plan")
     renewal_username = context.user_data.get("renewal_username")
-    code_key = context.user_data.get("discount_code")
-    if plan is None or renewal_username is None or code_key is None:
-        db_plan_id, db_renewal, db_code = await get_user_state(user_id)
+    if plan is None or renewal_username is None:
+        db_plan_id, db_renewal = await get_user_state(user_id)
         if plan is None and db_plan_id:
             _, _, plan = find_plan(db_plan_id)
         if renewal_username is None:
             renewal_username = db_renewal
-        if code_key is None:
-            code_key = db_code
-    return plan, renewal_username, code_key
+    return plan, renewal_username
 
 def plan_notes(plan: dict, renewal_username) -> str:
     renewal_note = (
@@ -662,29 +624,13 @@ def plan_notes(plan: dict, renewal_username) -> str:
     )
     return f"{renewal_note}{recommended_note}"
 
-def build_payment_text(plan: dict, renewal_username, code_key) -> str:
-    """صفحه‌ی پرداخت (Markdown). اگر کد تخفیف معتبر باشد، قیمت اصلی و قیمت جدید هر دو نشان داده می‌شود."""
-    final, percent = checkout_price(plan, code_key)
-    if percent:
-        title = DISCOUNT_CODES[code_key]["title"]
-        price_part = (
-            f"🏷 **کد تخفیف «{title}» با موفقیت اعمال شد** 🎉\n\n"
-            f"✅ **پلن انتخابی:** {plan['label']}\n"
-            f"💰 **قیمت اصلی:** {format_toman(plan['toman'])}\n"
-            f"🎁 **تخفیف {to_persian_digits(str(percent))}٪:** {format_toman(plan['toman'] - final)}\n"
-            f"💵 **قیمت جدید (مبلغ قابل پرداخت):** {format_toman(final)}\n"
-            f"💱 **معادل ریالی:** {format_rial(final)}\n\n"
-            f"⚠️ **لطفاً دقت کنید:** مبلغ جدید یعنی {format_toman(final)} را واریز کنید، نه قیمت اصلی."
-        )
-    else:
-        price_part = (
-            f"✅ **پلن انتخابی:** {plan['label']}\n"
-            f"💰 **مبلغ:** {format_toman(plan['toman'])}\n"
-            f"💱 **معادل ریالی:** {format_rial(plan['toman'])}"
-        )
+def build_payment_text(plan: dict, renewal_username) -> str:
+    """صفحه‌ی پرداخت (Markdown)."""
     return (
         f"{plan_notes(plan, renewal_username)}"
-        f"{price_part}\n\n"
+        f"✅ **پلن انتخابی:** {plan['label']}\n"
+        f"💰 **مبلغ:** {format_toman(plan['toman'])}\n"
+        f"💱 **معادل ریالی:** {format_rial(plan['toman'])}\n\n"
         f"────────────────────\n"
         f"💳 **شماره کارت جهت واریز:**\n"
         f"`{CARD_NUMBER}`\n"
@@ -701,52 +647,11 @@ def payment_keyboard(plan: dict):
 def plan_missing_keyboard():
     return InlineKeyboardMarkup([[InlineKeyboardButton("🛒 انتخاب پلن", callback_data="plans")]])
 
-async def handle_discount_code_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """کاربر در مرحله‌ی «وارد کردن کد تخفیف» یک متن فرستاده است."""
-    user_id = update.effective_user.id
-    plan, renewal_username, _ = await resolve_checkout_state(user_id, context)
-    if plan is None:
-        context.user_data["awaiting_discount"] = False
-        await update.message.reply_text(
-            "⚠️ پلن انتخابی پیدا نشد؛ لطفاً دوباره پلن را انتخاب کنید.",
-            reply_markup=plan_missing_keyboard(),
-        )
-        return
-
-    code_key = normalize_discount_code(update.message.text)
-    percent = discount_percent_for(code_key, plan["id"])
-    if not percent:
-        if code_key in DISCOUNT_CODES:
-            msg = "❌ این کد تخفیف برای این پلن قابل استفاده نیست."
-        else:
-            msg = "❌ کد تخفیف نامعتبر است."
-        keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton("💳 ادامه به پرداخت (بدون کد تخفیف)", callback_data="pay_nodisc")],
-            [InlineKeyboardButton("🔙 بازگشت", callback_data=f"buy_{plan['id']}")],
-        ])
-        await update.message.reply_text(
-            msg + "\n\nمی‌توانید کد دیگری بفرستید یا بدون کد تخفیف ادامه دهید:",
-            reply_markup=keyboard,
-        )
-        return  # همچنان منتظر کد می‌مانیم
-
-    context.user_data["pending_plan"] = plan
-    context.user_data["awaiting_discount"] = False
-    context.user_data["discount_code"] = code_key
-    await save_discount_code(user_id, code_key)
-    await update.message.reply_text(
-        build_payment_text(plan, renewal_username, code_key),
-        parse_mode="Markdown",
-        reply_markup=payment_keyboard(plan),
-    )
-
 async def reset_transient_state(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """هرگونه حالت موقتِ در انتظار پاسخ (پلن در انتظار پرداخت، در انتظار نام کاربری) را پاک می‌کند."""
     context.user_data.pop("pending_plan", None)
     context.user_data.pop("awaiting_username", None)
     context.user_data.pop("username_attempts", None)
-    context.user_data.pop("discount_code", None)
-    context.user_data.pop("awaiting_discount", None)
     if update.effective_user:
         await clear_pending_plan(update.effective_user.id)
 
@@ -849,11 +754,7 @@ async def support_button_handler(update: Update, context: ContextTypes.DEFAULT_T
     )
 
 async def renewal_username_router(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """پیام‌های متنی را در زمانی که ربات منتظر کد تخفیف یا نام کاربری تمدید سرور است، بررسی می‌کند."""
-    if context.user_data.get("awaiting_discount"):
-        await handle_discount_code_input(update, context)
-        return
-
+    """پیام‌های متنی را در زمانی که ربات منتظر نام کاربری تمدید سرور است، بررسی می‌کند."""
     if not context.user_data.get("awaiting_username"):
         return
 
@@ -956,31 +857,18 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             return
 
         context.user_data["pending_plan"] = plan
-        context.user_data.pop("discount_code", None)
-        context.user_data["awaiting_discount"] = False
-        await save_pending_plan(query.from_user.id, plan_id)  # کد تخفیف قبلیِ ذخیره‌شده هم پاک می‌شود
+        await save_pending_plan(query.from_user.id, plan_id)
 
-        renewal_username = context.user_data.get("renewal_username")
-        text = (
-            f"{plan_notes(plan, renewal_username)}"
-            f"✅ **پلن انتخابی:** {plan['label']}\n"
-            f"💰 **مبلغ:** {format_toman(plan['toman'])}\n\n"
-            "🏷 اگر **کد تخفیف** دارید، قبل از پرداخت آن را وارد کنید؛ "
-            "در غیر این صورت می‌توانید مستقیم به پرداخت بروید 👇"
-        )
-        keyboard = [
-            [InlineKeyboardButton("🏷 وارد کردن کد تخفیف", callback_data="discount_enter")],
-            [InlineKeyboardButton("💳 ادامه به پرداخت (بدون کد تخفیف)", callback_data="pay_nodisc")],
-            [InlineKeyboardButton("🔙 بازگشت", callback_data=f"sub_{cat_key}_{sub_key}")],
-        ]
+        _, renewal_username = await resolve_checkout_state(query.from_user.id, context)
         await query.edit_message_text(
-            text,
+            build_payment_text(plan, renewal_username),
             parse_mode="Markdown",
-            reply_markup=InlineKeyboardMarkup(keyboard),
+            reply_markup=payment_keyboard(plan),
         )
 
-    elif data == "discount_enter":
-        plan, _renewal, _code = await resolve_checkout_state(query.from_user.id, context)
+    elif data in ("pay_nodisc", "discount_enter"):
+        # دکمه‌های پیام‌های قدیمی که هنوز در چت کاربرها مانده‌اند
+        plan, renewal_username = await resolve_checkout_state(query.from_user.id, context)
         if plan is None:
             await query.edit_message_text(
                 "⚠️ پلن انتخابی پیدا نشد؛ لطفاً دوباره پلن را انتخاب کنید.",
@@ -988,34 +876,8 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             )
             return
         context.user_data["pending_plan"] = plan
-        context.user_data["awaiting_discount"] = True
-        keyboard = [
-            [InlineKeyboardButton("💳 ادامه به پرداخت (بدون کد تخفیف)", callback_data="pay_nodisc")],
-            [InlineKeyboardButton("🔙 بازگشت", callback_data=f"buy_{plan['id']}")],
-        ]
         await query.edit_message_text(
-            "🏷 **کد تخفیف**\n\n"
-            "لطفاً کد تخفیف خود را همینجا ارسال کنید.\n"
-            "اگر کدی ندارید، روی «ادامه به پرداخت» بزنید.\n\n"
-            "برای انصراف می‌توانید دستور /cancel را ارسال کنید.",
-            parse_mode="Markdown",
-            reply_markup=InlineKeyboardMarkup(keyboard),
-        )
-
-    elif data == "pay_nodisc":
-        plan, renewal_username, _code = await resolve_checkout_state(query.from_user.id, context)
-        if plan is None:
-            await query.edit_message_text(
-                "⚠️ پلن انتخابی پیدا نشد؛ لطفاً دوباره پلن را انتخاب کنید.",
-                reply_markup=plan_missing_keyboard(),
-            )
-            return
-        context.user_data["pending_plan"] = plan
-        context.user_data["awaiting_discount"] = False
-        context.user_data.pop("discount_code", None)
-        await save_discount_code(query.from_user.id, None)
-        await query.edit_message_text(
-            build_payment_text(plan, renewal_username, None),
+            build_payment_text(plan, renewal_username),
             parse_mode="Markdown",
             reply_markup=payment_keyboard(plan),
         )
@@ -1154,8 +1016,8 @@ async def receipt_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     media_group_id = message.media_group_id
     already_acked = bool(media_group_id) and context.user_data.get("ack_media_group") == media_group_id
 
-    # بعد از ری‌استارت سرور حافظه‌ی RAM خالی است؛ پلن، نام کاربری و کد تخفیف را از دیتابیس بازیابی می‌کنیم
-    plan, renewal_username, code_key = await resolve_checkout_state(user.id, context)
+    # بعد از ری‌استارت سرور حافظه‌ی RAM خالی است؛ پلن و نام کاربری را از دیتابیس بازیابی می‌کنیم
+    plan, renewal_username = await resolve_checkout_state(user.id, context)
 
     # تمام متن‌های وارد‌شده توسط کاربر escape می‌شوند تا پارس HTML خطا ندهد
     safe_name = html.escape(user.full_name or "---")
@@ -1206,32 +1068,20 @@ async def receipt_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     order_id = None
     db_failed = False
     final_toman = 0
-    percent = 0
     price_text = ""
-    discount_line = ""
     if plan:
-        final_toman, percent = checkout_price(plan, code_key)
+        final_toman = plan["toman"]
         price_text = format_toman(final_toman)
-        if percent:
-            discount_line = (
-                f"🏷 کد تخفیف: <b>{html.escape(DISCOUNT_CODES[code_key]['title'])}</b> "
-                f"({to_persian_digits(str(percent))}٪)\n"
-                f"💵 قیمت اصلی: {format_toman(plan['toman'])}\n"
-            )
         try:
             _, plan_sub_key, _ = find_plan(plan["id"])
             order_id = await create_order(
                 user.id, plan["label"], price_text, final_toman,
                 DURATION_DAYS.get(plan_sub_key, 30), renewal_username, file_id, is_photo,
-                discount_code=code_key if percent else None,
-                discount_percent=percent or None,
-                original_toman=plan["toman"] if percent else None,
             )
         except Exception:
             logger.exception("create_order failed for user %s", user.id)
             db_failed = True
 
-    amount_label = "💰 مبلغ با تخفیف" if percent else "💰 مبلغ"
     admin_keyboard = None
     if plan and order_id is not None:
         caption = (
@@ -1239,8 +1089,7 @@ async def receipt_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"{user_block}"
             f"{renewal_line}"
             f"📦 پلن انتخابی: <b>{html.escape(plan['label'])}</b>\n"
-            f"{discount_line}"
-            f"{amount_label}: <b>{price_text}</b>\n"
+            f"💰 مبلغ: <b>{price_text}</b>\n"
             f"💱 معادل ریالی: <b>{format_rial(final_toman)}</b>"
         )
         admin_keyboard = InlineKeyboardMarkup([
@@ -1256,8 +1105,7 @@ async def receipt_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"{user_block}"
             f"{renewal_line}"
             f"📦 پلن انتخابی: <b>{html.escape(plan['label'])}</b>\n"
-            f"{discount_line}"
-            f"{amount_label}: <b>{price_text}</b>\n\n"
+            f"💰 مبلغ: <b>{price_text}</b>\n\n"
             "⚠️ ثبت سفارش در دیتابیس انجام نشد، لطفاً دستی پیگیری کنید."
         )
     else:
@@ -1291,8 +1139,6 @@ async def receipt_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     context.user_data.pop("pending_plan", None)
     context.user_data.pop("renewal_username", None)
-    context.user_data.pop("discount_code", None)
-    context.user_data["awaiting_discount"] = False
     await delete_user_state(user.id)
 
     if order_id is not None:
@@ -1416,26 +1262,16 @@ async def append_to_admin_message(query, suffix: str):
 
 def build_pending_caption(
     order_id, user_id, plan_label, price, created_at, renewal_username,
-    discount_code=None, discount_percent=None, original_toman=None,
 ) -> str:
     renewal_line = (
         f"🔄 نام کاربری سرور جهت تمدید: <code>{html.escape(renewal_username)}</code>\n"
         if renewal_username else ""
     )
-    discount_line = ""
-    if discount_percent:
-        title = DISCOUNT_CODES.get(discount_code or "", {}).get("title", discount_code or "")
-        discount_line = (
-            f"🏷 کد تخفیف: <b>{html.escape(title)}</b> ({to_persian_digits(str(discount_percent))}٪)"
-            + (f" — قیمت اصلی: {format_toman(original_toman)}" if original_toman else "")
-            + "\n"
-        )
     return (
         f"🧾 <b>رسید در انتظار بررسی (سفارش #{order_id})</b>\n\n"
         f"🆔 آیدی کاربر: <code>{user_id}</code>\n"
         f"{renewal_line}"
         f"📦 پلن: <b>{html.escape(plan_label)}</b>\n"
-        f"{discount_line}"
         f"💰 مبلغ: <b>{html.escape(price)}</b>\n"
         f"🗓 ثبت: {html.escape(created_at or '---')}"
     )
@@ -1466,7 +1302,7 @@ async def admin_help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "/user <آیدی عددی یا @یوزرنیم> — اطلاعات و سفارش‌های یک کاربر\n"
         "/broadcast <متن> — پیام همگانی (یا روی یک پیام ریپلای کنید و /broadcast بزنید)\n"
         "/prices — لیست پلن‌ها با آیدی و قیمت فعلی\n"
-        "/setprice <آیدی پلن> <قیمت> — تغییر قیمت. مثال: /setprice s_m1_40 450\n"
+        "/setprice <آیدی پلن> <قیمت> — تغییر قیمت. مثال: /setprice s_m1_40 510\n"
         "/setcard <شماره کارت ۱۶ رقمی> — تغییر شماره کارت\n"
         "/setholder <نام> — تغییر نام صاحب کارت"
     )
@@ -1474,8 +1310,7 @@ async def admin_help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def pending_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     rows = await asyncio.to_thread(
         _db_execute,
-        "SELECT id, user_id, plan_label, price, created_at, renewal_username, receipt_file_id, receipt_is_photo, "
-        "discount_code, discount_percent, original_toman "
+        "SELECT id, user_id, plan_label, price, created_at, renewal_username, receipt_file_id, receipt_is_photo "
         "FROM orders WHERE status = 'pending' ORDER BY id LIMIT 20",
         (), "all",
     )
@@ -1485,8 +1320,8 @@ async def pending_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         f"🧾 {to_persian_digits(str(len(rows)))} رسید در انتظار بررسی (حداکثر ۲۰ مورد نمایش داده می‌شود):"
     )
-    for oid, uid, label, price, created_at, renewal, file_id, is_photo, d_code, d_percent, d_orig in rows:
-        caption = build_pending_caption(oid, uid, label, price, created_at, renewal, d_code, d_percent, d_orig)
+    for oid, uid, label, price, created_at, renewal, file_id, is_photo in rows:
+        caption = build_pending_caption(oid, uid, label, price, created_at, renewal)
         kb = order_action_keyboard(oid)
         try:
             if file_id and is_photo:
@@ -1625,7 +1460,7 @@ async def prices_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def setprice_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if len(context.args) != 2:
-        await update.message.reply_text("استفاده: /setprice <آیدی پلن> <قیمت>\nمثال: /setprice s_m1_40 450\nآیدی‌ها: /prices")
+        await update.message.reply_text("استفاده: /setprice <آیدی پلن> <قیمت>\nمثال: /setprice s_m1_40 510\nآیدی‌ها: /prices")
         return
     plan_id = context.args[0]
     amount = parse_int(context.args[1])
